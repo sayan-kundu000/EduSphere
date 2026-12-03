@@ -10,11 +10,31 @@ import { closeQueueConnections, processPendingEmbeddedJobs } from './jobs/queue.
 let server: http.Server | null = null;
 let jobTimer: NodeJS.Timeout | null = null;
 
-async function bootstrap() {
-  await runMigrations();
-  if (env.NODE_ENV !== 'production' || env.SEED_ON_BOOT === 'true') {
-    await seedDatabase();
+async function runWithDbRetry(fn: () => Promise<void>): Promise<void> {
+  const maxAttempts = env.DATABASE_MODE === 'postgres' ? 4 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      await fn();
+      return;
+    } catch (err) {
+      if (attempt === maxAttempts) throw err;
+      logger.warn('db_bootstrap_retry', {
+        attempt,
+        maxAttempts,
+        error: err instanceof Error ? err.message : String(err),
+      });
+      await new Promise((resolve) => setTimeout(resolve, 2500));
+    }
   }
+}
+
+async function bootstrap() {
+  await runWithDbRetry(async () => {
+    await runMigrations();
+    if (env.NODE_ENV !== 'production' || env.SEED_ON_BOOT === 'true') {
+      await seedDatabase();
+    }
+  });
 
   const listenPort = env.PORT ?? env.API_PORT;
   const app = createApp();

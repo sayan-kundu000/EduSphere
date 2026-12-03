@@ -10,7 +10,7 @@ services:
     runtime: python
     plan: free
     rootDir: services/analytics
-    buildCommand: pip install .
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
@@ -22,7 +22,7 @@ services:
     runtime: node
     plan: free
     rootDir: .
-    buildCommand: npm ci --workspace=apps/api --include-workspace-root && npm --workspace=apps/api run build
+    buildCommand: npm ci --include=dev --workspace=apps/api --include-workspace-root && npm --workspace=apps/api run build
     startCommand: node apps/api/dist/server.js
     healthCheckPath: /health
     envVars:
@@ -46,7 +46,7 @@ services:
         fromService:
           type: web
           name: edusphere-analytics
-          property: hostport
+          envVarKey: RENDER_EXTERNAL_URL
       - key: ANALYTICS_INTERNAL_TOKEN
         fromService:
           type: web

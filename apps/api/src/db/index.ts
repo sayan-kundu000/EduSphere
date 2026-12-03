@@ -23,7 +23,7 @@ export async function getDb(): Promise<EduDatabase> {
       connectionString: env.DATABASE_URL,
       max: 15,
       idleTimeoutMillis: 30000,
-      connectionTimeoutMillis: 5000,
+      connectionTimeoutMillis: 15000,
       ssl: useSsl ? { rejectUnauthorized: false } : undefined,
     });
     cachedDb = drizzlePg(pgPool, { schema });

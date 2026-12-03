@@ -27,7 +27,13 @@ const EnvSchema = z.object({
   PAYMENT_WEBHOOK_SECRET: z.string().min(12).default('edusphere-payment-webhook-secret-dev'),
   ANALYTICS_SERVICE_URL: z
     .string()
-    .transform((v) => (v.startsWith('http://') || v.startsWith('https://') ? v : `http://${v}`))
+    .transform((raw) => {
+      const v = raw.trim();
+      if (!v) return 'http://127.0.0.1:8000';
+      if (v.startsWith('http://') || v.startsWith('https://')) return v;
+      const isLocalOrPort = v.startsWith('localhost') || v.startsWith('127.0.0.1') || v.includes(':');
+      return isLocalOrPort && !v.includes('.onrender.com') ? `http://${v}` : `https://${v}`;
+    })
     .pipe(z.string().url())
     .default('http://127.0.0.1:8000'),
   ANALYTICS_INTERNAL_TOKEN: z.string().default(''),
