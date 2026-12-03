@@ -1,0 +1,7 @@
+# Governance Code Owners (Assessment 10)
+* @sayan-kundu000
+/apps/api/src/db/migrations/ @sayan-kundu000
+/apps/api/src/modules/auth/ @sayan-kundu000
+/apps/api/src/modules/certificates/ @sayan-kundu000
+/services/analytics/ @sayan-kundu000
+/.github/workflows/ @sayan-kundu000

@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Python virtualenvs & caches
+.venv/
+.tools-venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Next.js / TypeScript build artifacts
+.next/
+dist/
+out/
+build/
+*.tsbuildinfo
+
+# Local runtime state & secrets (never commit secrets!)
+.env
+.env.local
+.env.*.local
+apps/api/data/
+apps/api/storage/uploads/
+logs/
+*.log
+
+# Test reports & Playwright artifacts
+coverage/
+playwright-report/
+test-results/
+tmp/
+.tmp/
+
+# OS files
+.DS_Store
+Thumbs.db

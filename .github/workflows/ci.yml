@@ -1,0 +1,62 @@
+name: EduSphere CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-analytics:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/analytics
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e ".[dev]"
+      - run: ruff check app tests
+      - run: pytest -v
+      - run: python -m app.benchmark
+
+  node-api-and-web:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: edusphere
+          POSTGRES_PASSWORD: edusphere_ci_password
+          POSTGRES_DB: edusphere_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm --workspace=apps/api run lint
+      - run: npm --workspace=apps/web run lint
+      - run: npm --workspace=apps/api run test
+      - run: npm --workspace=apps/web run test
+      - run: npm --workspace=apps/web run build
+      - run: npm audit --audit-level=high || true
+
+  docker-build-validation:
+    needs: [python-analytics, node-api-and-web]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
