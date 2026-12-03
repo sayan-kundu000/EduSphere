@@ -28,9 +28,23 @@ export function createApp() {
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
+  const configuredOrigins = env.CORS_ORIGINS.split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: ['http://localhost:3000', 'http://127.0.0.1:3000'],
+      origin: (origin, callback) => {
+        if (!origin) return callback(null, true);
+        const allowed = configuredOrigins.some((pattern) => {
+          if (pattern === origin) return true;
+          if (pattern === 'https://*.vercel.app' && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+            return true;
+          }
+          return false;
+        });
+        callback(null, allowed);
+      },
       credentials: true,
     })
   );

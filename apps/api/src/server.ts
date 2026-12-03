@@ -12,13 +12,14 @@ let jobTimer: NodeJS.Timeout | null = null;
 
 async function bootstrap() {
   await runMigrations();
-  if (env.NODE_ENV !== 'production') {
+  if (env.NODE_ENV !== 'production' || env.SEED_ON_BOOT === 'true') {
     await seedDatabase();
   }
 
+  const listenPort = env.PORT ?? env.API_PORT;
   const app = createApp();
-  server = app.listen(env.API_PORT, '0.0.0.0', () => {
-    logger.info('api_server_listening', { port: env.API_PORT, dbMode: env.DATABASE_MODE, redisMode: env.REDIS_MODE });
+  server = app.listen(listenPort, '0.0.0.0', () => {
+    logger.info('api_server_listening', { port: listenPort, dbMode: env.DATABASE_MODE, redisMode: env.REDIS_MODE });
   });
 
   if (env.REDIS_MODE === 'embedded') {

@@ -18,14 +18,16 @@ export async function getDb(): Promise<EduDatabase> {
   if (cachedDb) return cachedDb;
 
   if (env.DATABASE_MODE === 'postgres') {
+    const useSsl = env.DATABASE_SSL === 'true' || env.DATABASE_URL.includes('sslmode=require');
     pgPool = new Pool({
       connectionString: env.DATABASE_URL,
       max: 15,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
+      ssl: useSsl ? { rejectUnauthorized: false } : undefined,
     });
     cachedDb = drizzlePg(pgPool, { schema });
-    logger.info('db_connected', { mode: 'postgres' });
+    logger.info('db_connected', { mode: 'postgres', ssl: useSsl });
     return cachedDb;
   }
 
