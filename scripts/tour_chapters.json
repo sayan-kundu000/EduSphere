@@ -1,0 +1,86 @@
+[
+  {
+    "id": "ch01_intro",
+    "kind": "browser",
+    "title": "Chapter 1: Welcome to EduSphere LMS",
+    "subtitle": "What EduSphere is & who uses it",
+    "narration": "Hello, and welcome to the complete tour of EduSphere, our full-stack Learning Management, Course Authoring, and Assessment platform built for Orion LMS Project 05. In simple words, EduSphere is a complete digital school and training system. Teachers and course authors can build courses organized into topics, lessons, quizzes, and practical assignments. Students can browse the catalog, enroll in free or paid courses, watch lessons step by step, submit their work, get fair rubric feedback, and earn tamper-proof certificates. Unlike simple toy websites, every rule inside EduSphere is enforced safely on the backend server so nobody can cheat by editing browser data."
+  },
+  {
+    "id": "ch02_tech_stack",
+    "kind": "slide",
+    "title": "Chapter 2: The Complete EduSphere Technology Stack",
+    "subtitle": "Frontend, Express API, PostgreSQL, Redis, FastAPI & DevOps",
+    "bullets": [
+      "Frontend (Port 3000): Next.js App Router, React 19, TypeScript, Tailwind CSS, TanStack Query, Zod",
+      "Core Backend (Port 4000): Node.js, Express.js REST API, JWT Auth, Swagger OpenAPI 3.1",
+      "Database & Cache: PostgreSQL (20 normalized tables via Drizzle ORM), Redis & BullMQ Workers",
+      "Python Analytics & Grading (Port 8000): Python 3, FastAPI, Pydantic v2, Pytest, HTTPX",
+      "DevOps & Testing: Docker Compose, Nginx HTTPS Proxy, GitHub Actions CI/CD, Vitest & Playwright"
+    ],
+    "narration": "Let us look at the technology stack powering EduSphere in simple words. On the screen side at port 3000, we use React and Next JS with TypeScript and Tailwind CSS for a fast, responsive website, paired with TanStack Query and Zod forms. Behind the scenes at port 4000, Node JS and Express JS run our core business API, handling security, enrollments, and progress rules. All permanent records live inside PostgreSQL across twenty carefully designed tables using Drizzle ORM, with row locks and unique rules that prevent duplicate records. Background emails and retries run through Redis and BullMQ queues. For heavy math, deterministic quiz grading, CSV imports, and student risk analytics, Express talks to a separate Python FastAPI service on port 8000. Everything is packaged with Docker, Nginx, and GitHub Actions."
+  },
+  {
+    "id": "ch03_auth_roles",
+    "kind": "browser",
+    "title": "Chapter 3: Five User Roles & JWT Security",
+    "subtitle": "Learner, Instructor, Course Author, Assessor & Administrator",
+    "narration": "Now let us visit the sign-in screen. EduSphere supports five clear user roles: Learner, Instructor, Course Author, Assessor, and Administrator. Passwords are protected using bcrypt hashing, and users receive short-lived JWT access tokens plus rotating refresh tokens stored in PostgreSQL so stolen tokens can be revoked anytime. Public sign-up always assigns the basic learner role on the server, never letting someone promote themselves to admin. Watch as we sign in with the seeded learner account, Aarav Patel, to enter the learner dashboard."
+  },
+  {
+    "id": "ch04_dashboard_catalog",
+    "kind": "browser",
+    "title": "Chapter 4: Learner Dashboard, Catalog & Use Cases",
+    "subtitle": "Enrollments, calendar exports, email sandbox & payment sandbox",
+    "narration": "Here on the learner dashboard, students immediately see their enrolled courses, progress bars, earned certificates, and notifications from our email sandbox. They can also export all upcoming quiz and assignment deadlines into an industry-standard ICS calendar file. Next, let us open the course catalog. Learners can search by keyword, filter by category or difficulty level, and see whether sequential locks are turned on. Clicking into a course shows its full module hierarchy, prerequisite rules, version history, and enrollment card, supporting both instant free enrollment and a signed webhook payment sandbox for paid courses."
+  },
+  {
+    "id": "ch05_lesson_player",
+    "kind": "browser",
+    "title": "Chapter 5: Lesson Player, Video Streaming & Sequential Locks",
+    "subtitle": "HTTP 206 byte-range video streaming & server prerequisite checks",
+    "narration": "Now let us open the learning workspace for Distributed Cloud Engineering. On the left sidebar, you can see Lesson 1.1 is completed, Lesson 1.2 is unlocked, and Lesson 2.1 shows an amber lock icon. When Lesson 1.1 opens, the backend issues a short-lived signed playback token so our video player streams real MP4 video using HTTP 206 byte-range requests, letting learners seek smoothly. If a learner clicks locked Lesson 2.1 before finishing Lesson 1.2, both the interface and the backend server block access. Watch as we complete Lesson 1.2: the server verifies our request, updates course progress to 67 percent, and unlocks Lesson 2.1. Next, we complete Lesson 2.1 to reach 100 percent lesson progress."
+  },
+  {
+    "id": "ch06_assessment",
+    "kind": "browser",
+    "title": "Chapter 6: Versioned Assessments & Python Grading",
+    "subtitle": "FOR UPDATE concurrency protection & integer basis-point math",
+    "narration": "Once required lessons are done, the learner opens the Mastery Quiz. Notice the version tag and strict attempt counter. When the learner clicks Start Attempt, PostgreSQL locks the enrollment row using SELECT FOR UPDATE inside a transaction so rapid double-clicks can never exceed the maximum allowed attempts, and pins the attempt to the active question snapshot. After selecting single-choice and multi-choice answers and clicking Submit, Express sends the answers to Python FastAPI. FastAPI scores every question deterministically using integer basis points instead of floating-point numbers, instantly returning 100 percent and a question-by-question breakdown."
+  },
+  {
+    "id": "ch07_assignment_assessor",
+    "kind": "browser",
+    "title": "Chapter 7: Assignments & Assessor Rubric Grading",
+    "subtitle": "Text/URL/file submissions & weighted assessor feedback",
+    "narration": "Next, let us look at the capstone assignment use case. The learner sees the weighted grading rubric, types their architectural solution, optionally attaches a repository link or PDF upload verified with a SHA-256 checksum, and submits idempotently. Now let us switch hats and sign in as Assessor Marcus Reid on the Grading Queue. Here, assessors review pending learner submissions side by side with rubric criteria sliders. When Marcus scores the criteria and saves feedback, Python FastAPI computes the exact weighted percentage, writes an immutable audit log entry, and notifies the learner."
+  },
+  {
+    "id": "ch08_certificate",
+    "kind": "browser",
+    "title": "Chapter 8: Server-Verified Certificates",
+    "subtitle": "Strict server eligibility & HMAC-SHA256 verification",
+    "narration": "Let us sign back in as Aarav Patel and open the learning workspace to check certificate eligibility. Because Aarav has now completed 100 percent of required lessons, passed the mastery quiz, and received a passing rubric grade on the assignment, the server authorizes issuing his certificate. Clicking Issue Verified Certificate creates a unique verification code backed by an HMAC-SHA256 cryptographic signature. Anyone, including an employer, can open this public verification page to confirm the certificate is authentic and has not been revoked."
+  },
+  {
+    "id": "ch09_author_admin_api",
+    "kind": "browser",
+    "title": "Chapter 9: Course Author Studio, Admin Analytics & API Docs",
+    "subtitle": "CSV imports, at-risk rules, job recovery, incident RCA & Swagger UI",
+    "narration": "Now let us explore the tools for educators and platform operators. Signing in as Course Author Elena opens the Author Studio, where staff create courses, add modules and lessons, publish immutable version snapshots, and bulk-import quiz questions from CSV validated by FastAPI. Signing in as Administrator Sayan opens the Operations Console. Here we see live enrollment stats alongside Python FastAPI cohort performance and explainable at-risk learner flags based on inactivity, low scores, and missed deadlines. Administrators can also inspect RBAC users, simulate and recover failed background jobs, and review our five Assessment 15 incident root-cause safeguards. Finally, our interactive OpenAPI 3.1 Swagger Explorer runs directly at localhost port 3000 slash api-docs."
+  },
+  {
+    "id": "ch10_outro",
+    "kind": "slide",
+    "title": "Chapter 10: Ready for Production & Live Demo",
+    "subtitle": "Docker Compose, GitHub Actions CI/CD, Testing & Documentation",
+    "bullets": [
+      "All 15 Orion LMS Mandatory Assessments Implemented & Tested",
+      "Verified Suites: Pytest + HTTPX, Vitest + Supertest, RTL, Playwright E2E",
+      "Containerized via Docker Compose with Private DB Network & Nginx TLS",
+      "Full 37-Page Guide & Source Code Available on GitHub: sayan-kundu000/EduSphere",
+      "Visit http://localhost:3000 to explore every portal live!"
+    ],
+    "narration": "To summarize, EduSphere delivers all fifteen mandatory assessments for Orion LMS Project 05. Every workflow from lesson locks to concurrent quiz attempts, rubric grading, payment webhooks, and certificate signing is verified by automated tests across Python, Node, and the browser. Thank you for watching this complete walkthrough, and enjoy exploring EduSphere live on localhost port 3000!"
+  }
+]

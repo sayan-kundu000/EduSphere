@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "EduSphere LMS API (Orion Project 05)",
+    "_postman_id": "e5d9d1c2-4f43-4c56-9123-edusphere0001",
+    "description": "Complete API collection covering Auth, Courses, Enrollments & Payment Sandbox, Sequential Progress, Versioned Assessments, Assignments, Grading, Certificates, Notifications, and Incidents.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "courseId", "value": "22222222-2222-4222-8222-222222222201" },
+    { "key": "assessmentId", "value": "55555555-5555-4555-8555-555555555501" },
+    { "key": "assignmentId", "value": "66666666-6666-4666-8666-666666666601" }
+  ],
+  "item": [
+    {
+      "name": "1. Operations & Health",
+      "item": [
+        { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Readiness", "request": { "method": "GET", "url": "{{baseUrl}}/ready" } },
+        { "name": "Metrics", "request": { "method": "GET", "url": "{{baseUrl}}/metrics" } }
+      ]
+    },
+    {
+      "name": "2. Auth & RBAC",
+      "item": [
+        {
+          "name": "Login (Learner)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"learner@edusphere.dev\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Register Learner",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newlearner@edusphere.dev\",\n  \"password\": \"Password123!\",\n  \"fullName\": \"New Learner\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/register"
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/auth/refresh"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Courses & Hierarchy",
+      "item": [
+        { "name": "List Published Courses", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/courses" } },
+        { "name": "Get Course Detail", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/courses/{{courseId}}" } }
+      ]
+    },
+    {
+      "name": "4. Enrollments & Payment Sandbox",
+      "item": [
+        {
+          "name": "My Enrollments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/enrollments/me"
+          }
+        },
+        {
+          "name": "Free Enrollment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": \"{{courseId}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/enrollments"
+          }
+        },
+        {
+          "name": "Sandbox Checkout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseId\": \"22222222-2222-4222-8222-222222222202\",\n  \"idempotencyKey\": \"pm-checkout-demo-001\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/enrollments/checkout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Progress & Sequential Locks",
+      "item": [
+        {
+          "name": "Course Progress",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/progress/courses/{{courseId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Assessments, Assignments & Grading",
+      "item": [
+        {
+          "name": "Get Assessment",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/assessments/{{assessmentId}}"
+          }
+        },
+        {
+          "name": "Start Attempt",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"idempotencyKey\": \"start-demo-01\"\n}" },
+            "url": "{{baseUrl}}/api/v1/assessments/{{assessmentId}}/attempts/start"
+          }
+        },
+        {
+          "name": "Submit Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idempotencyKey\": \"sub-demo-01\",\n  \"contentText\": \"Complete architecture write-up covering PostgreSQL locks and FastAPI grading.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/assignments/{{assignmentId}}/submissions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Certificates & Analytics",
+      "item": [
+        {
+          "name": "Check Eligibility",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/certificates/eligibility/{{courseId}}"
+          }
+        },
+        {
+          "name": "Issue Certificate",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"courseId\": \"{{courseId}}\"\n}" },
+            "url": "{{baseUrl}}/api/v1/certificates/issue"
+          }
+        },
+        {
+          "name": "Analytics Overview (Admin/Instructor)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/analytics/overview"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+  <rect width="960" height="460" fill="#ffffff" rx="16"/>
+  <text x="480" y="36" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#0f172a">EduSphere Core PostgreSQL Entity-Relationship Model</text>
+
+  <g font-family="Segoe UI, sans-serif" font-size="12">
+    <rect x="40" y="70" width="180" height="90" rx="8" fill="#f1f5f9" stroke="#334155"/>
+    <text x="130" y="94" text-anchor="middle" font-weight="700">users &amp; refresh_tokens</text>
+    <text x="52" y="116" fill="#475569">PK id (UUID)</text>
+    <text x="52" y="134" fill="#475569">role CHECK (5 roles)</text>
+    <text x="52" y="150" fill="#475569">token_hash UNIQUE</text>
+
+    <rect x="280" y="70" width="200" height="90" rx="8" fill="#eef2ff" stroke="#4f46e5"/>
+    <text x="380" y="94" text-anchor="middle" font-weight="700">courses &amp; course_versions</text>
+    <text x="292" y="116" fill="#4338ca">PK id, slug UNIQUE</text>
+    <text x="292" y="134" fill="#4338ca">FK owner_id, instructor_id</text>
+    <text x="292" y="150" fill="#4338ca">sequential_lock BOOLEAN</text>
+
+    <rect x="540" y="70" width="180" height="90" rx="8" fill="#ecfdf5" stroke="#059669"/>
+    <text x="630" y="94" text-anchor="middle" font-weight="700">topics &amp; lessons</text>
+    <text x="552" y="116" fill="#047857">PK id, FK course_id</text>
+    <text x="552" y="134" fill="#047857">lesson_prerequisites</text>
+    <text x="552" y="150" fill="#047857">UNIQUE (topic_id, position)</text>
+
+    <rect x="760" y="70" width="165" height="90" rx="8" fill="#fff7ed" stroke="#ea580c"/>
+    <text x="842" y="94" text-anchor="middle" font-weight="700">media_assets</text>
+    <text x="772" y="116" fill="#9a3412">storage_key UNIQUE</text>
+    <text x="772" y="134" fill="#9a3412">sha256_checksum</text>
+    <text x="772" y="150" fill="#9a3412">video / attachment</text>
+
+    <rect x="40" y="210" width="210" height="95" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="145" y="234" text-anchor="middle" font-weight="700">enrollments &amp; payments</text>
+    <text x="52" y="256" fill="#1d4ed8">UNIQUE (user_id, course_id)</text>
+    <text x="52" y="274" fill="#1d4ed8">progress_percent (0..100)</text>
+    <text x="52" y="292" fill="#1d4ed8">webhook_event_id UNIQUE</text>
+
+    <rect x="295" y="210" width="235" height="95" rx="8" fill="#fefce8" stroke="#ca8a04"/>
+    <text x="412" y="234" text-anchor="middle" font-weight="700">assessments &amp; attempts</text>
+    <text x="307" y="256" fill="#854d0e">assessment_versions snapshot</text>
+    <text x="307" y="274" fill="#854d0e">uq_active_attempt_per_user</text>
+    <text x="307" y="292" fill="#854d0e">score_percent CHECK (0..100)</text>
+
+    <rect x="575" y="210" width="205" height="95" rx="8" fill="#fdf2f8" stroke="#db2777"/>
+    <text x="677" y="234" text-anchor="middle" font-weight="700">assignments &amp; submissions</text>
+    <text x="587" y="256" fill="#9d174d">rubric_json, rubric_scores</text>
+    <text x="587" y="274" fill="#9d174d">idempotency_key UNIQUE</text>
+    <text x="587" y="292" fill="#9d174d">metadata_json (SHA-256)</text>
+
+    <rect x="220" y="345" width="520" height="80" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="480" y="370" text-anchor="middle" font-weight="700">certificates • notifications • audit_logs • background_jobs</text>
+    <text x="480" y="392" text-anchor="middle" fill="#166534">UNIQUE (user_id, course_id) on certificates • HMAC-SHA256 verification_code • immutable audit history</text>
+  </g>
+</svg>
