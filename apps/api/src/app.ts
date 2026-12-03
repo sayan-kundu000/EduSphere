@@ -22,6 +22,7 @@ import { progressRouter } from './modules/progress/progress.routes.js';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
 
   app.use(
     helmet({
@@ -39,6 +40,9 @@ export function createApp() {
         const allowed = configuredOrigins.some((pattern) => {
           if (pattern === origin) return true;
           if (pattern === 'https://*.vercel.app' && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+            return true;
+          }
+          if (pattern === 'https://*.up.railway.app' && /^https:\/\/[a-z0-9-]+\.up\.railway\.app$/i.test(origin)) {
             return true;
           }
           return false;

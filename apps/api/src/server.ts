@@ -38,7 +38,7 @@ async function bootstrap() {
 
   const listenPort = env.PORT ?? env.API_PORT;
   const app = createApp();
-  server = app.listen(listenPort, '0.0.0.0', () => {
+  server = app.listen(listenPort, () => {
     logger.info('api_server_listening', { port: listenPort, dbMode: env.DATABASE_MODE, redisMode: env.REDIS_MODE });
   });
 

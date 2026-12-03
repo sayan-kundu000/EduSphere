@@ -24,7 +24,8 @@ export function getApiBase(): string {
   if (typeof window !== 'undefined') {
     return '/api/v1';
   }
-  return process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:4000/api/v1';
+  const internalOrigin = process.env.API_INTERNAL_URL?.replace(/\/$/, '');
+  return process.env.NEXT_PUBLIC_API_URL || (internalOrigin ? `${internalOrigin}/api/v1` : 'http://127.0.0.1:4000/api/v1');
 }
 
 export function getStoredAccessToken(): string | null {
