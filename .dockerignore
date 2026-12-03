@@ -1,0 +1,16 @@
+node_modules
+apps/*/node_modules
+apps/web/.next
+apps/api/dist
+apps/api/data
+apps/api/storage
+services/analytics/.venv
+services/analytics/.pytest_cache
+services/analytics/.ruff_cache
+**/__pycache__
+.git
+.env
+docs/media
+docs/*.pdf
+test-results
+playwright-report

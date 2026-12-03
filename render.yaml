@@ -1,57 +1,30 @@
-databases:
-  - name: edusphere-db
-    databaseName: edusphere
-    user: edusphere
-    plan: free
-
 services:
   - type: web
-    name: edusphere-analytics
-    runtime: python
-    plan: free
-    rootDir: services/analytics
-    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
-    healthCheckPath: /health
-    envVars:
-      - key: ANALYTICS_INTERNAL_TOKEN
-        generateValue: true
-
-  - type: web
     name: edusphere-api
-    runtime: node
+    runtime: docker
     plan: free
-    rootDir: .
-    buildCommand: npm ci --include=dev --workspace=apps/api --include-workspace-root && npm --workspace=apps/api run build
-    startCommand: node apps/api/dist/server.js
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=256
       - key: SEED_ON_BOOT
         value: "true"
       - key: DATABASE_MODE
-        value: postgres
-      - key: DATABASE_SSL
-        value: "true"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: edusphere-db
-          property: connectionString
+        value: memory
+      - key: STORAGE_LOCAL_DIR
+        value: /tmp/edusphere-storage
       - key: REDIS_MODE
         value: embedded
       - key: CORS_ORIGINS
         value: https://*.vercel.app,http://localhost:3000
       - key: ANALYTICS_SERVICE_URL
-        fromService:
-          type: web
-          name: edusphere-analytics
-          envVarKey: RENDER_EXTERNAL_URL
+        value: http://127.0.0.1:8000
       - key: ANALYTICS_INTERNAL_TOKEN
-        fromService:
-          type: web
-          name: edusphere-analytics
-          envVarKey: ANALYTICS_INTERNAL_TOKEN
+        generateValue: true
       - key: JWT_ACCESS_SECRET
         generateValue: true
       - key: JWT_REFRESH_SECRET
