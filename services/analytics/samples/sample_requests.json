@@ -1,0 +1,31 @@
+{
+  "grade_assessment_sample": {
+    "assessment_id": "assess-cloud-101",
+    "attempt_id": "attempt-001",
+    "passing_score_percent": 70,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Which status code is returned when a resource is created?",
+        "question_type": "single_choice",
+        "options": ["200", "201", "400", "403"],
+        "correct_answers": ["201"],
+        "points": 10,
+        "partial_credit": false
+      },
+      {
+        "id": "q2",
+        "prompt": "Which safeguards prevent duplicate assessment attempts?",
+        "question_type": "multi_choice",
+        "options": ["FOR UPDATE row lock", "UNIQUE constraint", "Client button disable"],
+        "correct_answers": ["FOR UPDATE row lock", "UNIQUE constraint"],
+        "points": 20,
+        "partial_credit": true
+      }
+    ],
+    "submitted_answers": {
+      "q1": ["201"],
+      "q2": ["FOR UPDATE row lock", "UNIQUE constraint"]
+    }
+  }
+}

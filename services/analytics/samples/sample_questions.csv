@@ -1,0 +1,4 @@
+prompt,question_type,options,correct_answers,points,partial_credit
+"Which HTTP status code confirms a newly created enrollment resource?",single_choice,"200|201|204|409","201",10,false
+"Select valid PostgreSQL isolation and locking primitives for attempt limits.",multi_choice,"SELECT FOR UPDATE|UNIQUE INDEX|localStorage|CHECK constraint","SELECT FOR UPDATE|UNIQUE INDEX|CHECK constraint",20,true
+"Explain why certificate eligibility must be computed on the server.",short_answer,"","",25,false
