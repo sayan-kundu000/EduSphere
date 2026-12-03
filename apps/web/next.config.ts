@@ -1,0 +1,33 @@
+import type { NextConfig } from 'next';
+
+const apiOrigin = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
+
+const nextConfig: NextConfig = {
+  output: 'standalone',
+  async rewrites() {
+    return [
+      {
+        source: '/api/v1/:path*',
+        destination: `${apiOrigin}/api/v1/:path*`,
+      },
+      {
+        source: '/api/docs',
+        destination: `${apiOrigin}/api/docs`,
+      },
+      {
+        source: '/api/docs/:path*',
+        destination: `${apiOrigin}/api/docs/:path*`,
+      },
+      {
+        source: '/api/openapi.json',
+        destination: `${apiOrigin}/api/openapi.json`,
+      },
+      {
+        source: '/api/health',
+        destination: `${apiOrigin}/health`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;
