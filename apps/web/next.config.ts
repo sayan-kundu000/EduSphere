@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
-const apiOrigin = (process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000').replace(/\/$/, '');
+const fallbackOrigin = process.env.VERCEL
+  ? 'https://edusphere-api-production-0bab5ff8.up.railway.app'
+  : 'http://127.0.0.1:4000';
+const apiOrigin = (process.env.API_INTERNAL_URL || fallbackOrigin).replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_STANDALONE === 'true' ? { output: 'standalone' as const } : {}),
